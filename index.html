@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>노인 질환 정보 안내</title>
+  <style>
+:root{
+  --bg1:#F0FAF7;
+  --bg2:#EAF6F6;
+  --card:#DCEEFF;
+  --card2:#DFF5EA;
+  --accent1:#6EC1E4;
+  --accent2:#6FCF97;
+  --shadow: 0 8px 22px rgba(0,0,0,0.08);
+  --radius: 14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#000;}
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,var(--bg2),var(--bg1));
+}
+a{color:inherit;}
+.container{
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+.header{
+  text-align:center;
+  padding: 10px 8px 18px;
+}
+.title{
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 6px 0 8px;
+}
+.sub{
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.note{
+  margin-top:10px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.95;
+}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+@media (min-width: 820px){
+  .grid{grid-template-columns: repeat(3, minmax(0,1fr));}
+}
+.card-btn{
+  border: 2px solid rgba(0,0,0,0.10);
+  background: linear-gradient(180deg, var(--card), #ffffff);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  box-shadow: var(--shadow);
+  cursor:pointer;
+  transition: transform .08s ease, box-shadow .08s ease;
+  text-align:center;
+  font-size: 18px;
+  font-weight: 800;
+}
+.card-btn:nth-child(even){
+  background: linear-gradient(180deg, var(--card2), #ffffff);
+}
+.card-btn:hover{transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.10);}
+.footer{
+  text-align:center;
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.view{display:none;}
+.view.active{display:block;}
+/* detail */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:none;
+  background: rgba(255,255,255,0.75);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor:pointer;
+  box-shadow: var(--shadow);
+}
+.disease-name{
+  font-size: 34px;
+  font-weight: 900;
+  margin: 0;
+}
+.detail-layout{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 900px){
+  .detail-layout{grid-template-columns: 280px 1fr;}
+}
+.side{
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+}
+.side-btn{
+  border: 2px solid rgba(0,0,0,0.12);
+  border-radius: var(--radius);
+  padding: 14px 14px;
+  background: rgba(255,255,255,0.85);
+  box-shadow: var(--shadow);
+  cursor:pointer;
+  font-size: 18px;
+  font-weight: 900;
+  text-align:left;
+}
+.side-btn:hover{transform: translateY(-1px);}
+.stage{
+  min-height: 330px;
+  border-radius: var(--radius);
+  border: 2px dashed rgba(0,0,0,0.18);
+  background: rgba(255,255,255,0.55);
+  padding: 14px;
+  position: relative;
+}
+.msg{
+  display:none;
+  border-radius: var(--radius);
+  border: 2px solid rgba(0,0,0,0.12);
+  background: linear-gradient(180deg, #ffffff, rgba(255,255,255,0.92));
+  box-shadow: var(--shadow);
+  padding: 18px 18px 16px;
+}
+.msg.active{display:block;}
+.msg-title{
+  font-size: 20px;
+  font-weight: 950;
+  margin: 0 0 10px;
+}
+.msg-body{
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.close{
+  position:absolute;
+  top: 12px;
+  right: 12px;
+  border:none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor:pointer;
+  font-weight: 900;
+  background: rgba(110,193,228,0.35);
+}
+.source-box{
+  margin-top: 14px;
+  border-radius: var(--radius);
+  border: 2px solid rgba(0,0,0,0.10);
+  background: rgba(223,245,234,0.60);
+  padding: 14px 14px 12px;
+}
+.source-title{
+  font-size: 16px;
+  font-weight: 950;
+  margin: 0 0 8px;
+}
+.source-text{
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HOME -->
+    <section id="home" class="view">
+      <div class="header">
+        <div class="title">노인 질환 정보 안내</div>
+        <p class="sub">궁금한 질환을 클릭하세요</p>
+        <div class="note">※ 본 사이트는 학습/안내용으로, 의료진의 진단·상담을 대체하지 않습니다.</div>
+      </div>
+
+      <div id="diseaseGrid" class="grid" aria-label="질환 목록"></div>
+
+      <div class="footer">ⓒ 학습용 안내 페이지</div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="detail" class="view">
+      <div class="topbar">
+        <button id="backBtn" class="back" aria-label="뒤로가기">← 목록</button>
+        <h1 id="diseaseName" class="disease-name">질환명</h1>
+        <div style="width:88px;"></div>
+      </div>
+
+      <div class="detail-layout">
+        <aside class="side" aria-label="항목 선택">
+          <button class="side-btn" data-topic="원인">원인</button>
+          <button class="side-btn" data-topic="증상">증상</button>
+          <button class="side-btn" data-topic="개발 중인 치료법">개발 중인 치료법</button>
+          <button class="side-btn" data-topic="현재 치료법">현재 치료법</button>
+        </aside>
+
+        <main>
+          <div class="stage" aria-label="내용 표시 영역">
+            <div id="msg" class="msg" role="dialog" aria-live="polite">
+              <button id="closeBtn" class="close" aria-label="닫기">✕</button>
+              <div id="msgTitle" class="msg-title"></div>
+              <div id="msgBody" class="msg-body"></div>
+            </div>
+            <!-- 요구사항: 초기엔 아무 메시지도 표시하지 않음 -->
+          </div>
+
+          <div class="source-box" aria-label="출처">
+            <div class="source-title">출처</div>
+            <div id="sourceText" class="source-text"></div>
+          </div>
+        </main>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+const DATA = {"alzheimers": {"name": "알츠하이머", "원인": "- 정확한 원인 규명 아직 ✕\n- 추측: 노화에 따른 뇌의 변화 + 유전적 ·환경적 ·생활습관적 요인의 복합적 작용", "증상": "- 기억력 문제가 가장 흔한 초기 징후\n- 기타 인지 능력의 저하\n  → 단어 찾기의 어려움 , 시각 및 공간 감각의 문제, 판단력 및 추론 능력의 저하", "현재 치료법": "- 완치법 ✕\n- NMDA 수용체 길항제 등의 약물: 일부 환자의 기억력 ·사고력 일시적 향상 또는 안정\n  → 특정 증상과 행동 문제 관리에 도움 ⇒ 표준치료로 널리 사용\n- 불면증 , 우울증 , 불안, 초조함 등 행동 및 심리적 증상\n  → 스트레스 상황을 피하는 등 신체적 ·정서적 안정을 증진하는 치료법\n     + 필요한 경우에는 항우울제 , 항정신병제 , 항불안제 등 사용", "개발 중인 치료법": "∙아밀로이드 베타 플라크를 겨냥한 신약 개발\n - 아밀로이드 베타 플라크 자체를 표적으로 묶어둠\n   → 이미 형성된 아밀로이드 베타 플라크가 신경세포에 독성을 끼치지 ✕\n  * 아밀로이드 베타 플라크 : 알츠하이머병에서 뇌에 축적되어 신경 기능을 저해하는\n                           단백질 덩어리\n - 이 약물에 대한 임상 3상 단계가 성공한 경우 ✕\n - ‘치매 초기 증상을 보이는 환자들 대상의 임상시험 → 긍정적인 결과 획득 가능’ 주장 ○\n - 예시\n  ① 아두카누맙 : 임상에서 인지 기능 악화 억제 효과 22%, 부작용이 커 사실상 사용 금지\n  ② 레카네맙 : 인지 기능 악화 억제 효과 27%, 부작용은 아두카누맙의 1/10 수준\n∙타우 단백질 임상 연구\n - 타우 단백질의 인산화를 표적으로 한 임상 연구 진행\n - 2023년까지 임상 실패 사례 ✕, 앞으로 연구가 진행될 경우 실패 사례가 나올 가능성 ○\n    ↳ 참고 도서의 출간 연도\n∙기존 의약품 재활용\n - A질병 치료제로 판매되고 있는 의약품에서 B라는 새로운 질병에 대한 적용 가능성을\n   알아보는 방법\n- 치매가 당뇨병과 관련 깊음 → 당뇨병 약이 치매 치료에 효과가 있을 것으로 예상\n- 동물실험 : 당뇨병 치료에 사용되는 3가지 호르몬을 혼합한 약을 치매 쥐에게 처리\n  → 치매에 관련한 여러 증상이 개선된 것으로 나타남", "출처": ":\n- National Institute on Aging. (2023). Alzheimer's Disease Fact Sheet.\n  (https://www.nia.nih.gov/health/alzheimers-and-dementia/alzheimers-disease-fact-sheet)\n-이성규 . 『질병 정복의 꿈, 바이오 사이언스 』. MID 엠아이디 , 2023."}, "parkinsons": {"name": "파킨슨병", "원인": "- 뇌의 흑색질 신경 세포의 소실\n- 신경 세포 소실되는 이유는 정확히 알려지지 ✕ / 유전적 ·환경적 요인 때문으로 추측", "증상": "- 주요 증상: 신체 움직임에 영향 줌\n- 보통 손·발에서 떨림 시작\n- 신체 움직임이 정상보다 훨씬 느림 → 일상생활의 어려움\n- 매우 작은 걸음걸이로 걷는 증상\n- 근육의 경직과 긴장\n  → 움직이는 것과 얼굴 표정을 짓는 것이 어려워짐 , 고통스러운 근육 경련\n- 균형 문제와 수면 문제 등 다양한 신체적 증상\n- 우울증 , 불안 등 정신적 증상", "현재 치료법": "- 완치법 ✕\n- 증상 완화법\n ① 물리치료 : 근육 경직과 관절 통증 완화\n ② 언어 치료: 말하기와 삼키기 연습 + 보조 기술 제공 → 관련 문제 개선\n ③ 약물 치료: 떨림이나 운동 장애 등 개선\n     ↳ 레보도파 , 도파민 작용제 , 모노아민 산화효소 -B 억제제 등\n * 레보도파 : 뇌의 신경 세포에 흡수되어 도파민으로 전환됨 → 운동 문제 개선\n * 도파민 작용제 : 뇌에서 도파민을 대체, 레보도파와 유사하지만 효과가 더 약함\n * 모노아민 산화효소 -B 억제제 : 도파민 분해 효소나 뇌 물질의 효과를 차단하여\n                              도파민 수치를 증가시킴 , 레보도파의 대안", "개발 중인 치료법": "∙광유전자\n - 빛을 신경세포에 직접 전달해 신경세포의 활성을 조절하는 방법\n - 도파민 신경 세포에 채널 로돕신 유전자를 도입한 후, 뇌에 구멍을 뜷고 광섬유를 통해\n   신경세포에 빛을 쪼여줌 → 세포의 활성을 껐다/켰다하여 도파민 신경세포가 도파민을\n   분비하거나 분비하지 않도록 조절\n  * 채널 로돕신 : 세포의 기능을 켜거나 끄는 일종의 스위치 역할을 함\n - 상용화까지 해결해야 할 문제: 두개골을 뚫지 않고 빛을 신경세포에 전달할 수 있는 방법,\n                               뇌에 초소형 LED를 심었을 때 뇌 조직에 손상을 주지\n                               않으면서 기기의 성능을 최대한 끌어내는 방법 등\n∙드레드\n - 도파민 신경세포의 유전자를 조작 → 특정 수용체를 세포 표면에 발현하도록 만듦\n   → 이 수용체와 결합하는 특정 약물을 만듦 → 이를 먹으면 특정 수용체를 가진\n   도파민 신경세포에만 약물이 결합할 수 있게 만듦\n - 장점: ① 일반 약처럼 특정 화학물질을 먹음으로써 도파민 신경세포를 활성화할 수 있음\n    ② 도파민 분비 신경세포 이외의 세포와는 반응하지 ✕ → 부작용 小", "출처": ":\n- National Health Service. (2022). Parkinson’s disease – Symptoms.\n  (https://www.nhs.uk/conditions/parkinsons-disease/symptoms/ )\n-이성규 . 『질병 정복의 꿈, 바이오 사이언스 』. MID 엠아이디 , 2023."}, "osteoporosis": {"name": "골다공증", "원인": "- 가족 중 골절/골다공증이 있는 경우, 50세 이후 골절 등의 유전 및 개인 병력\n- 뼈 건강에 필수적인 영양소가 부족한 식습관\n-칼슘 흡수 장애 / 비타민 D 결핍\n- 약물 복용, 흡연 및 과음\n-호르몬 변화\n-운동 부족", "증상": "- 뼈의 약화\n-초기 증상: 척추뼈의 약화로 척추에 압박골절 발생 → 키 감소\n- 눈에 띄는 증상이 거의 ✕ → 뼈가 부러질 때까지 변화를 느끼지 못할 수도 있음\n-손목, 척추, 대퇴골의 골절 잦음\n- 골다공증 심화 → 골절 위험 증가, 기침이나 경미한 충격으로도 뼈가 부러질 수 있음\n- 부러진 뼈의 회복이 어려움 → 통증 유발\n- 노인들은 고관절과 척추뼈가 부러지면 이동성과 독립성을 잃을 수도 있음", "현재 치료법": "- 규칙적인 운동, 건강한 음식 섭취, 금연, 금주 등 건강한 생활 방식\n- 골밀도가 많이 떨어진 경우: 약물 치료 필요\n ① 골흡수 억제제 : 뼈 손실 속도 늦춤, 뼈의 골절 막음\n      ↳ 비스포스포네이트 , 칼시토닌 , RANKL 차단제 , 에스트로겐 , 에스트로겐의 작용 방식을 변화시키는 약물\n ② 골생성 촉진제 : 뼈의 생산 증가 → 뼈의 재건에 도움 줌\n      ↳ 부갑상선 호르몬의 합성 버전, 스클레로스틴 억제 약물\n-치료제의 효과 미약", "개발 중인 치료법": "∙데노수맙의 바이오시밀러 (바이오의약품 복제약 )\n - 데노수맙 : 뼈를 파괴하는 파골세포의 생존과 기능에 핵심적인 RANKL 단백질에 결합\n            → 파골세포의 형성과 기능 및 생존 억제 → 골 파괴 방지\n - 종류: 프롤리아 (60㎎): 골다공증 치료제 / 엑스지바 (120㎎): 골격계 합병증 예방 치료제\n - ‘HLB3-013’ 이라는 바이오시밀러가 비임상 동물 효력시험 단계에서 프롤리아 대비\n   동등한 골다공증 억제 효력 확인\n - 전 세계적으로 데노수맙 바이오시밀러 개발 경쟁 심화", "출처": ":\n- National Institute on Aging. (2022). Osteoporosis.\n  (https://www.nia.nih.gov/health/osteoporosis/osteoporosis )\n- 영등포구 보건소 . (n.d.). 골다공증의 예방과 치료.\n  (https://www.ydp.go.kr/health/contents.do?key=3710 )\n- 질병관리청 국가건강정보포털 . (n.d.). 이달의 건강정보 : 골다공증 예방관리수칙으로 건강한 뼈를 유지하세요 !.\n(\nhttps://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?tht\nimt_cntnts_sn=75 )\n-이춘희 . 「'연 7조' 골다공증 치료 시장… 누가 장악할까 」. 아시아경제 . 2023.02.08.\n  (https://www.asiae.co.kr/article/2023020800325628745&mobile=Y)"}, "ckd": {"name": "만성신장질환", "원인": "- 당뇨병 , 고혈압 , 사구체 질환, 다낭콩팥질환 , 요로 폐쇄 등", "증상": "- 부종, 고혈압 , 심부전 , 요독증 , 빈혈 등\n- 치료하지 않으면 심혈관 질환이나 말기 신부전으로 진행될 수 있음", "현재 치료법": "- 원인 질환 우선 치료\n- 저염식 및 적절한 단백질 섭취, 금연, 체중 관리, 전해질 관리 등 생활습관 개선\n- 말기 신부전으로 진행 → 투석이나 신장이식 필요", "개발 중인 치료법": "∙소형 복막투석기\n - 이온농도분극 현상을 이용한 소형 복막투석기 개발\n  * 이온농도분극 현상: 전기를 이용해 물속의 전하를 띤 물질을 한쪽으로 밀어내는 현상\n                      → 불필요한 물질 제거 + 필요한 물만 분리 가능\n - 투석액을 외부에서 연속적으로 정화·재생 가능\n - 기존처럼 대량의 투석액을 교체할 필요 없이 휴대 가능한 인공신장으로 활용될 가능성 ○\n - 원천기술 확보 단계 / 향후 의료기기 제품화 , 안전성 평가, 임상시험 , 인허가 필요", "출처": "- 질병관리청 국가건강정보포털 . (n.d). 만성콩팥병 .\n(\nhttps://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cnt\nnts_sn=5457 )\n-서울대학교 . “연구성과 : 휴대용 인공신장 개발, 소형 복막투석기로 신부전증 치료 혁신 기대.” 2025.04.11.\n  (https://www.snu.ac.kr/research/highlights?bbsidx=154027&md=v )"}, "knee_oa": {"name": "무릎관절염", "원인": "- 노화 → 관절 연골이 닳아서 손상됨\n- 전신적 위험 인자: 인종, 연령, 성별, 비만, 호르몬 변화, 유전적 영향, 골밀도 , 영양상태 등\n- 국소적 위험 인자: 관절의 생역학적 변화, 관절 손상, 육체적 활동, 발달성 이상 등", "증상": "- 무릎 관절 통증\n- 관절 주변이 부음\n-무릎 관절을 굴곡하는 데 어려움 , 강직 발생\n- 관절을 이루는 뼈와 관절막 , 주변 인대 등에 손상과 염증 동반됨", "현재 치료법": "- 수술적 치료: 관절내시경 수술, 교정 절골술 , 인공관절치환술 등\n- 약물(주사) 치료: 연골 주사, 뼈주사 , DNA  주사, 증식 치료 주사 등\n  → 무릎관절염의 통증이나 염증 조절", "개발 중인 치료법": "∙뮤콘\n - 유도만능줄기세포 (iPS) 이용한 무릎 연골 세포 배양\n  * 유도만능줄기세포 : 성체 세포를 유전자 조작해 어린 세포로 되돌린 것, 인체의 거의 모든\n                    세포로 성장 ○, 면역 거부 반응 ↓, 윤리적 논란에서 비교적 자유로움\n - 일본이 해당 사업 주도, but 아직 상용화 ✕\n - 임상 연구 단계 → 상업화까지는 넘어야 할 산이 多\n - 기술력 등 성장 잠재력이 충분하다는 평가 ○", "출처": "-질병관리청 국가건강정보포털 , (n.d). 이달의 건강정보 : 무릎관절염 , 올바로 관리하기 : 나에게 맞는 관리 방법은 무\n엇인가요 ?.\n(\nhttps://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?tht\nimt_cntnts_sn=54 )\n-서울대학교병원 . (n.d). 무릎 관절염 [Osteoarthritis of knee].\n  (https://www.snuh.org/health/nMedInfo/nView.do?medid=AA001137 )\n-김효인 , 박지민 . 「규제 푸는 한국… '줄기세포 치료제 ' 일본 추격 나섰다 」. 조선일보 . 2025.07.03.\n  (https://www.chosun.com/economy/science/2025/07/03/4F3Z7J5GBZB3LH6VUI4REONJGY/ )"}, "ihd": {"name": "허혈성 심질환", "원인": "- 관상동맥에 지방과 세포 덩어리가 달라붙음 → 동맥경화판 형성 → 혈관 좁아짐\n- 체중 증가, 흡연 → 더 빠르게 진행", "증상": "- 대표적 증상: 흉통 (가슴 중앙이 조이듯이 아픔)\n- 어깨나 목으로 통증 확대\n- 숨이 차고 식은땀이 남, 심하면 실신", "현재 치료법": "- 항혈소판제 , 이상지질혈증약 : 혈관 축소 억제\n- 항고혈압제 : 혈압 낮춤\n- 심장혈관에 스텐트를 삽입해 혈관을 넓히는 치료\n- 관상동맥우회술\n * 관상동맥우회술 : 가슴이나 다리의 다른 혈관을 빌려와 관상동맥에 이식하는 치료", "개발 중인 치료법": "∙직접교차분화법 (평활근세포 직접리프로그래밍법 )\n - 직접리프로그래밍법 : 목표하는 세포의 핵심 전사인자를 체세포에 과발현시킴\n                      → 원하는 세포로의 전환 유도하는 방법\n - 줄기세포 분화법을 이용한 신생혈관형성의 한계 극복 위해 개발\n - 생성된 평활근세포가 허혈성 질환 동물모델에서 신생혈관 생성을 유도\n   → 허혈성 심혈관 질환 치료 가능성 확인\n  * 평활근세포 : 혈관 벽에 있는 근육세포 , 심질환에서 혈관 수축·증식·재형성을 조절\n - 인간 내피세포로의 직접리프로그래밍법 (이전 연구)보다 더 굵고 안정적인 혈관 구성 가능\n - 높은 수축성 보임\n - 하지허혈 쥐 모델에 rSMCs 직접 주입\n   → 다른 대조군과 비교해 관류회복과 혈관형성 능력 ↑\n  * 하지허혈 : 다리로 가는 혈관이 좁아지거나 막혀 혈액 공급이 부족해지는 것\n - 주입된 rSMCs 일부가 혈관 벽 내로 들어가 새로운 층을 형성\n   → 모세혈관 , 세동맥 , 소동맥의 혈관 벽 형성에 기여", "출처": "-연세암병원 . (n.d.). 심장 혈관이 좁아졌어요 - 허혈성 심장질환 .\n  (https://cancer.severance.healthcare/health/media/card.do?mode=view&articleNo=65766 )\n-신소영 . 「허혈성 심혈관 질환, 새로운 치료 가능성 제시」. 헬스조선 . 2025.03.26.\n  (https://m.health.chosun.com/svc/news_view.html?contid=2025032601879 )"}, "colon_cancer": {"name": "대장암", "원인": "- 유전적 요인: 약 10~30% (대부분 45세 이전에 발병)\n- 과다한 동물성 지방 섭취 및 육류 소비(특히 붉은 고기)\n- 비만으로 인한 인슐린 저항성 증가 및 IGF-1 증가 → 장점막 자극\n * IGF-1: 인슐린 유사 성장인자 -1, 세포 분열 촉진 및 사멸 억제\n         → 장점막의 과도한 증식 및 돌연변이 세포 사멸 억제 → 대장암 위험 증가", "증상": "- 초기: 대부분 증상 없음\n- 배변 습관의 변화 / 설사, 변비, 배변 후 후중기 / 혈변 또는 점액변\n- 복부종물 / 복통, 복부 팽만 / 식욕부진 , 소화불량\n- 피로감\n * 후중기 : 변이 남은 듯 무지근한 느낌\n * 복부종물 : 배에서 덩어리가 만져지는 것", "현재 치료법": "- 내시경적 치료 (수술과 항암화학요법 혹은 방사선치료 병행)\n- 방사선 치료\n- 수술적 치료\n- 항암제 치료: 보조적 항암화학요법 , 고식적 항암화학요법\n * 보조적 항암화학요법 : 수술 후 재발 위험 낮추기 위함\n * 고식적 항암화학요법 : 전이나 재발 된 환자의 생명 연장하기 위함", "개발 중인 치료법": "∙CT-P70\n - 대장암 , 비소세포폐암 등 고형암을 대상으로 하는 항체-약물접합체 (ADC) 치료제\n  * 고형암 : 장기나 조직에 종괴(덩어리 )를 이루며 자라는 암\n - 암세포에서 활성화되면 종양의 성장을 유발하는 'cMET' 를 표적으로 삼음\n - 시험관 및 생체 내 cMET 발현 폐암·위암에서 종양 억제에 효과 ○\n - 독성 시험에서 안전성 확보\n - 경쟁 ADC 약품과 비교해서도 상대적으로 우수한 치료 효과", "출처": "-서울아산병원 . (n.d.). 대장암 (Colon cancer).\n  (https://www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=30461 )\n-국가암정보센터 . (n.d.). 대장암\n  (https://www.cancer.go.kr/lay1/program/S1T211C214/cancer/view.do?cancer_seq=3797 )\n-허성규 . 「국산 ADC 항암신약 선두주자는 누구?…셀트리온 임상 진입」. 메디컬타임즈 . 2025.07.07.\n  (https://www.medicaltimes.com/Users/News/NewsView.html?ID=1164312 )"}};
+
+const el = (sel) => document.querySelector(sel);
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  el('#' + id).classList.add('active');
+}
+
+function goHome() {
+  location.hash = '';
+  renderHome();
+}
+
+function goDisease(did) {
+  location.hash = 'd=' + encodeURIComponent(did);
+  renderDisease(did);
+}
+
+function renderHome() {
+  showView('home');
+  const grid = el('#diseaseGrid');
+  grid.innerHTML = '';
+  Object.entries(DATA).forEach(([id, d]) => {
+    const btn = document.createElement('button');
+    btn.className = 'card-btn';
+    btn.textContent = d.name;
+    btn.addEventListener('click', () => goDisease(id));
+    grid.appendChild(btn);
+  });
+}
+
+function setMessage(title, body) {
+  const msg = el('#msg');
+  el('#msgTitle').textContent = title;
+  el('#msgBody').textContent = body || '';
+  msg.classList.add('active');
+}
+
+function clearMessage() {
+  el('#msg').classList.remove('active');
+  el('#msgTitle').textContent = '';
+  el('#msgBody').textContent = '';
+}
+
+function renderDisease(did) {
+  const d = DATA[did];
+  if (!d) {
+    goHome();
+    return;
+  }
+  showView('detail');
+  el('#diseaseName').textContent = d.name;
+
+  // 초기 상태: 메시지 창 숨김 (요구사항)
+  clearMessage();
+
+  // 버튼 이벤트
+  const map = {
+    '원인': d['원인'],
+    '증상': d['증상'],
+    '현재 치료법': d['현재 치료법'],
+    '개발 중인 치료법': d['개발 중인 치료법'],
+  };
+  document.querySelectorAll('[data-topic]').forEach(btn => {
+    btn.onclick = () => {
+      const topic = btn.getAttribute('data-topic');
+      setMessage(topic, map[topic]);
+    };
+  });
+
+  // 출처는 항상 하단에 표시
+  el('#sourceText').textContent = d['출처'] || '자료 출처 정보가 없습니다.';
+}
+
+function router() {
+  const hash = (location.hash || '').replace(/^#/, '');
+  if (!hash) {
+    renderHome();
+    return;
+  }
+  const m = hash.match(/^d=(.+)$/);
+  if (m) {
+    const did = decodeURIComponent(m[1]);
+    renderDisease(did);
+  } else {
+    renderHome();
+  }
+}
+
+window.addEventListener('hashchange', router);
+window.addEventListener('DOMContentLoaded', () => {
+  el('#backBtn').addEventListener('click', goHome);
+  el('#closeBtn').addEventListener('click', clearMessage);
+  router();
+});
+</script>
+</body>
+</html>
